@@ -73,6 +73,20 @@ class Documentos
     }
 
     /**
+     * Baixar o DANFSe (PDF). O DANFSe v2.0 da NFS-e autorizada, gerado do XML oficial no leiaute da NT SE/CGNFS-e nº 008. Nota cancelada sai com a marca "CANCELADA".
+     *
+     * GET /v1/documentos/{id}/pdf
+     *
+     * @param string $id Id (UUID) devolvido na criação.
+     * @return string
+     * @throws NotasCoreErro
+     */
+    public function baixarPdf(string $id): string
+    {
+        return $this->n->chamar(['metodo' => 'GET', 'caminho' => '/v1/documentos/{id}/pdf', 'caminhoParams' => ['id'], 'consulta' => [], 'corpo' => false, 'idempotencia' => false, 'resposta' => 'binario'], [$id], []);
+    }
+
+    /**
      * Cancelar NFS-e. Pede o cancelamento à SEFIN. A nota fica em CANCELAMENTO_PEDIDO até o evento ser registrado; o resultado chega por document.canceled ou document.cancel_rejected.
      *
      * POST /v1/documentos/{id}/cancelar

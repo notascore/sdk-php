@@ -120,6 +120,13 @@ final class UnidadeTest extends TestCase
         self::assertSame('12', $nc->documentos->aguardar('d1', intervalo: 0.0)['numeroNfse']);
     }
 
+    public function testDanfseEmBytes(): void
+    {
+        $nc = $this->cliente([[200, '%PDF-1', ['content-type' => 'application/pdf']]]);
+        self::assertSame('%PDF-1', $nc->documentos->baixarPdf('d1'));
+        self::assertStringEndsWith('/v1/documentos/d1/pdf', $this->pedidos[0]['url']);
+    }
+
     public function testAssinaturaDoWebhook(): void
     {
         [$segredo, $corpo, $agora] = ['whsec_teste', '{"id":"e1"}', 1_800_000_000];
