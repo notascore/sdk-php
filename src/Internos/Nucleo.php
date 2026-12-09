@@ -13,7 +13,7 @@ use NotasCore\NotasCoreErro;
  */
 final class Nucleo
 {
-    public const VERSAO = '0.2.0';
+    public const VERSAO = '0.3.0';
 
     /** @var callable(string, string, array<string, string>, ?string): array{status: int, cabecalhos: array<string, string>, corpo: string} */
     private $transporte;

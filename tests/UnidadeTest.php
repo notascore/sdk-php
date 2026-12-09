@@ -127,6 +127,20 @@ final class UnidadeTest extends TestCase
         self::assertStringEndsWith('/v1/documentos/d1/pdf', $this->pedidos[0]['url']);
     }
 
+    public function testCnpjEMunicipios(): void
+    {
+        $nc = $this->cliente([
+            [200, '{"cnpj":"70344288000105","municipioIbge":"2111300","regime":null}'],
+            [200, '{"itens":[{"codigoIbge":"2111300","nome":"São Luís","uf":"MA","rotulo":"São Luís/MA"}]}'],
+        ]);
+        self::assertSame('2111300', $nc->empresas->consultarCnpj('70344288000105')['municipioIbge']);
+        self::assertSame('São Luís/MA', $nc->empresas->buscarMunicipios(['busca' => 'sao luis', 'uf' => 'MA'])['itens'][0]['rotulo']);
+        self::assertStringEndsWith('/v1/cnpj/70344288000105', $this->pedidos[0]['url']);
+        self::assertStringContainsString('/v1/municipios?', $this->pedidos[1]['url']);
+        self::assertStringContainsString('busca=sao', $this->pedidos[1]['url']);
+        self::assertStringContainsString('uf=MA', $this->pedidos[1]['url']);
+    }
+
     public function testAssinaturaDoWebhook(): void
     {
         [$segredo, $corpo, $agora] = ['whsec_teste', '{"id":"e1"}', 1_800_000_000];

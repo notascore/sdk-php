@@ -20,7 +20,7 @@ class Documentos
      *
      * POST /v1/nfse
      *
-     * @param array{empresa: string, refExterna: string, competencia: string, codigoServico: string, descricao: string, valorCentavos: string, tomador?: array{documento: string, nome: string, email?: string, endereco?: array{municipioIbge: string, cep: string, logradouro: string, numero: string, complemento?: string, bairro: string}}, ibsCbs?: array{nbs?: string, classificacao?: string, indicadorOperacao?: string, consumoFinal?: '0'|'1'}} $dados
+     * @param array{empresa: string, refExterna: string, competencia: string, codigoServico: string, descricao: string, valorCentavos: string, tomador?: array{documento: string, nome: string, email?: string, telefone?: string, endereco?: array{municipioIbge: string, cep: string, logradouro: string, numero: string, complemento?: string, bairro: string}}, ibsCbs?: array{nbs?: string, classificacao?: string, indicadorOperacao?: string, consumoFinal?: '0'|'1'}} $dados
      * @param string|null $idempotencyKey Padrão: a refExterna do pedido.
      * @return array<string, mixed>
      * @throws NotasCoreErro

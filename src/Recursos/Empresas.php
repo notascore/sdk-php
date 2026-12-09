@@ -72,4 +72,32 @@ class Empresas
     {
         return $this->n->chamar(['metodo' => 'PUT', 'caminho' => '/v1/empresas/{refExterna}/numeracao', 'caminhoParams' => ['refExterna'], 'consulta' => [], 'corpo' => true, 'idempotencia' => false, 'resposta' => 'json'], [$refExterna], $dados);
     }
+
+    /**
+     * Consultar CNPJ na Receita. Dados públicos do cadastro na Receita para preencher o cadastro da empresa: razão social, situação, município (com o código IBGE) e regime. O `regime` só vem quando a fonte confirma; empresa aberta há pouco costuma vir com `null`, e aí quem cadastra escolhe.
+     *
+     * GET /v1/cnpj/{cnpj}
+     *
+     * @param string $cnpj CNPJ consultado, com ou sem pontuação.
+     * @return array<string, mixed>
+     * @throws NotasCoreErro
+     */
+    public function consultarCnpj(string $cnpj): array
+    {
+        return $this->n->chamar(['metodo' => 'GET', 'caminho' => '/v1/cnpj/{cnpj}', 'caminhoParams' => ['cnpj'], 'consulta' => [], 'corpo' => false, 'idempotencia' => false, 'resposta' => 'json'], [$cnpj], []);
+    }
+
+    /**
+     * Buscar município pelo nome. Municípios do IBGE pelo nome, sem acento e sem diferença de maiúsculas, para a pessoa escolher a cidade e o sistema guardar o `codigoIbge` do cadastro da empresa. Até 20 itens: primeiro os que começam com o texto. Com `codigo`, devolve só aquele município (para mostrar o nome de um código já salvo).
+     *
+     * GET /v1/municipios
+     *
+     * @param array{busca?: string, uf?: string, codigo?: string} $dados
+     * @return array<string, mixed>
+     * @throws NotasCoreErro
+     */
+    public function buscarMunicipios(array $dados = []): array
+    {
+        return $this->n->chamar(['metodo' => 'GET', 'caminho' => '/v1/municipios', 'caminhoParams' => [], 'consulta' => ['busca', 'uf', 'codigo'], 'corpo' => false, 'idempotencia' => false, 'resposta' => 'json'], [], $dados);
+    }
 }
